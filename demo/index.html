@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clinic intake: message to booking to reminder to no-show (demo)</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<p class="banner"><strong>Demo with invented data.</strong> The clinic, patients, prices and times are made up, the clock is simulated, and <strong>nothing is sent</strong>: no WhatsApp message, no SMS, no calendar entry. Reminders appear below as messages that <em>would</em> be sent.</p>
+<header class="top"><h1>From first message to no-show, in one page</h1>
+<p>Write as a patient on the left. The right side shows what the clinic would see: the held slot, the booking, the reminders and the no-show log. Move the simulated clock with the buttons.</p></header>
+<main class="grid">
+  <section class="card chat" aria-label="Patient chat">
+    <div class="tabs" role="tablist"><button class="tab on" data-who="A" type="button">Patient A</button><button class="tab" data-who="B" type="button">Patient B</button></div>
+    <div id="msgs" class="msgs" aria-live="polite"></div>
+    <div id="chips" class="chips"></div>
+    <form id="send"><input id="txt" autocomplete="off" placeholder="Write a message (English or Arabic)"><button type="submit">Send</button></form>
+  </section>
+  <section class="card side" aria-label="What the clinic sees">
+    <div class="row"><strong>Simulated time:</strong> <span id="clock"></span></div>
+    <div class="row btns"><button type="button" data-adv="15">+15 min</button><button type="button" data-adv="60">+1 hour</button><button type="button" data-adv="1440">+1 day</button><button type="button" id="story">Run the example</button><button type="button" id="reset" class="ghost">Reset</button></div>
+    <div class="row stats" id="stats"></div>
+    <h2>Calendar (three days)</h2><div id="cal" class="cal"></div>
+    <h2>Reminders waiting</h2><ul id="queue" class="plain"></ul>
+    <h2>Messages that would be sent (not sent)</h2><ul id="outbox" class="plain"></ul>
+    <h2>Clinic log</h2><ol id="log" class="plain"></ol>
+  </section>
+</main>
+<footer>Built by the5vs. A simulation: scripted rules, no AI model, no real clinic. Replies are fixed templates in English and Egyptian Arabic.</footer>
+<script src="engine.js"></script><script src="story.js"></script><script src="app.js"></script>
+</body>
+</html>

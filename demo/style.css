@@ -1,0 +1,26 @@
+:root{--bg:#f4f8f9;--ink:#12303a;--accent:#0c7c8c;--card:#fff;--line:#d5e3e6;--warn:#a11}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,"Segoe UI",Tahoma,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+.banner{margin:0;padding:.6rem 1rem;background:#fff3cd;color:#5c4a00;font-size:.9rem}
+.top{padding:1rem;max-inline-size:72rem;margin-inline:auto}.top h1{margin:0 0 .25rem;font-size:clamp(1.3rem,4vw,1.9rem)}.top p{margin:0}
+.grid{display:grid;grid-template-columns:minmax(0,1fr);gap:1rem;padding:0 1rem 1rem;max-inline-size:72rem;margin-inline:auto}
+@media(min-width:900px){.grid{grid-template-columns:minmax(0,5fr) minmax(0,6fr);align-items:start}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:.6rem;padding:.8rem}
+h2{font-size:1rem;margin:.9rem 0 .3rem}
+button{font:inherit;padding:.4rem .8rem;border:1px solid var(--accent);background:var(--accent);color:#fff;border-radius:.4rem;cursor:pointer}
+button.ghost,.tab,.chip{background:#fff;color:var(--accent)}.tab.on{background:var(--accent);color:#fff}
+.tabs{display:flex;gap:.4rem;margin-block-end:.5rem}
+.msgs{block-size:22rem;overflow-y:auto;background:#eaf3f4;border-radius:.5rem;padding:.5rem;display:flex;flex-direction:column;gap:.35rem}
+.m{max-inline-size:85%;padding:.4rem .6rem;border-radius:.6rem;white-space:pre-line;unicode-bidi:plaintext}
+.m.patient{align-self:flex-end;background:#d7f2dc}.m.bot{align-self:flex-start;background:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:.35rem;margin-block:.5rem;min-block-size:2rem}.chip{padding:.2rem .6rem;border-radius:1rem;font-size:.9rem}
+#send{display:flex;gap:.4rem}#send input{flex:1;min-inline-size:0;font:inherit;padding:.45rem;border:1px solid #9bb5bb;border-radius:.4rem}
+.row{margin-block:.4rem}.btns{display:flex;flex-wrap:wrap;gap:.4rem}.stats{display:flex;flex-wrap:wrap;gap:.4rem .9rem;font-weight:600}
+.cal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.4rem}
+.day h3{font-size:.85rem;margin:0 0 .2rem}
+.slot{font-size:.8rem;padding:.15rem .35rem;margin-block-end:.15rem;border-radius:.3rem;border:1px solid var(--line);display:flex;justify-content:space-between;gap:.3rem;align-items:center}
+.slot.free{background:#fff}.slot.held{background:#fff3cd}.slot.booked{background:#d7e8ff}.slot.attended{background:#d7f2dc}.slot.no_show{background:#fbd9d9;font-weight:700}.slot.cancelled{background:#eee;text-decoration:line-through}.slot.pre{background:#eceff0;color:#5b6d72}
+.slot button{padding:0 .3rem;font-size:.72rem}
+ul.plain,ol.plain{margin:0;padding-inline-start:1.1rem;font-size:.88rem}ul.plain li,ol.plain li{margin-block-end:.2rem}
+li.k-no_show{color:var(--warn);font-weight:700}
+footer{padding:1rem;text-align:center;color:#4b6870;font-size:.9rem}

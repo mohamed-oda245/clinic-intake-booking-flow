@@ -1,0 +1,31 @@
+import puppeteer from 'puppeteer-core';
+const url = process.argv[2] || 'http://localhost:8000/';
+const b = await puppeteer.launch({ executablePath: process.env.CHROME || '/usr/bin/google-chrome', args: ['--no-sandbox'], headless: 'new' });
+let fail = 0; const ok = (n, c, d) => { if (!c) fail++; console.log((c ? 'PASS ' : 'FAIL ') + n + (c ? '' : ' -> ' + d)); };
+for (const w of [390, 1280]) {
+  const p = await b.newPage(); await p.setViewport({ width: w, height: 900 }); await p.goto(url, { waitUntil: 'networkidle2' });
+  const txt = s => p.$eval(s, e => e.innerText);
+  const ov = () => p.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth);
+  const send = async m => { await p.type('#txt', m); await p.keyboard.press('Enter'); };
+  ok(`${w}: banner says nothing is sent`, /nothing is sent/i.test(await txt('.banner')));
+  await send('book'); await send('1');
+  const offered = await txt('#msgs'); ok(`${w}: bot offers slots`, /Free times/.test(offered) && /Tue 15 Dec 11:00/.test(offered));
+  const idx = (offered.split('\n').find(l => l.includes('Tue 15 Dec 11:00')) || '').split('.')[0];
+  await send(idx); await send('Sara');
+  ok(`${w}: slot shows as held in the calendar`, await p.$eval('.slot[class*="held"]', e => /held Sara/.test(e.textContent)).catch(() => false));
+  await send('yes');
+  ok(`${w}: calendar shows booked, two reminders queued`, (await p.$$eval('.slot.booked', l => l.length)) === 1 && (await p.$$eval('#queue li', l => l.length)) === 2);
+  await p.click('[data-adv="1440"]'); await p.click('[data-adv="60"]'); await p.click('[data-adv="60"]'); await p.click('[data-adv="60"]');
+  ok(`${w}: first reminder appears under "would be sent" and nothing says sent`, /Reminder from Nile Smile/.test(await txt('#outbox')) && !/\bsent via\b/i.test(await txt('#outbox')));
+  await p.click('[data-adv="1440"]'); await p.click('[data-adv="1440"]');
+  ok(`${w}: no-show appears in the log and calendar when nobody arrives`, /NO-SHOW: Sara/.test(await txt('#log')) && (await p.$$eval('.slot.no_show', l => l.length)) === 1);
+  ok(`${w}: no horizontal overflow`, await ov());
+  await p.click('#story');
+  const st = await txt('#stats'); ok(`${w}: Run the example gives 1 attended, 1 no-show`, /Attended: 1/.test(st) && /No-shows: 1/.test(st), st);
+  await p.click('.tab[data-who="B"]'); ok(`${w}: patient B tab shows the Arabic chat`, /تذكير/.test(await txt('#msgs')));
+  ok(`${w}: no horizontal overflow after the example`, await ov());
+  await p.screenshot({ path: `/downloads/join-${w}.png`, fullPage: true });
+  await p.click('#reset'); ok(`${w}: reset clears the log`, /None yet|^$/.test((await txt('#log')).trim()) || (await p.$$eval('#log li', l => l.length)) <= 1);
+  await p.close();
+}
+await b.close(); console.log(fail ? 'FAILED' : 'ALL PASS'); process.exit(fail ? 1 : 0);
