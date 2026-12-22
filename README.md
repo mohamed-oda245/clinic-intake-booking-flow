@@ -1,5 +1,7 @@
 # Clinic intake: message, booking, reminder, no-show (simulation)
 
+[![tests](https://github.com/mohamed-oda245/clinic-intake-booking-flow/actions/workflows/tests.yml/badge.svg)](https://github.com/mohamed-oda245/clinic-intake-booking-flow/actions/workflows/tests.yml)
+
 One page that joins the steps a clinic owner usually sees as separate tools: a patient messages, the bot answers, a slot is **held**, the visit is **booked**, **reminders** are prepared, and a **no-show** is logged.
 
 **Live demo:** https://mohamed-oda245.github.io/clinic-intake-booking-flow/demo/
@@ -40,6 +42,8 @@ Built by [the5vs](https://mohamed-oda245.github.io/the5vs-work/). Plain HTML and
 node test/check.js                              # 36 checks on the real engine, no dependencies
 node test/browser.mjs http://localhost:8000/    # 22 real-browser checks, needs puppeteer-core and Chrome
 ```
+
+`.github/workflows/tests.yml` runs `check.js` on every push: 36 checks, no dependencies. The suite was shown to fail before the badge went up: flipping every outbox entry from `sent: false` to `sent: true` failed four checks, including "nothing is ever marked sent" and the 24 h reminder that must be prepared and not sent.
 
 `check.js` drives the engine with the simulated clock: hold survives 14 minutes and expires at 15, a held slot is not offered to the other patient, yes after expiry does not book, reminders fire at exactly 24 h and 2 h before, reply 1 confirms, reply 2 cancels and frees the slot, no no-show before the 15 minute grace and one exactly at 11:15, check-in prevents a no-show, bad numbers and over-long names are refused, Arabic flow stays Arabic, pain messages log a callback without advice, the example story ends as stated, the log is in time order, nothing is ever marked sent, and the page makes no network calls.
 
